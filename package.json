@@ -1,0 +1,225 @@
+{
+  "name": "code-tab-out",
+  "displayName": "Tab Out",
+  "description": "A dashboard view to organize and close VSCode editor tabs, with Saved for Later.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "author": {
+    "name": "Fan Wenjie",
+    "email": "kidlovec@gmail.com",
+    "url": "https://github.com/kidlovec"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kidlovec/code-tab-out.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kidlovec/code-tab-out/issues"
+  },
+  "homepage": "https://github.com/kidlovec/code-tab-out#readme",
+  "keywords": [
+    "tab",
+    "tabs",
+    "tab manager",
+    "dashboard",
+    "saved for later",
+    "productivity"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tabOut.openDashboard",
+        "title": "Tab Out: Open Dashboard",
+        "icon": "$(window)"
+      },
+      {
+        "command": "tabOut.refresh",
+        "title": "Tab Out: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tabOut.closeGroup",
+        "title": "Tab Out: Close All Tabs in Group",
+        "icon": "$(close-all)"
+      },
+      {
+        "command": "tabOut.closeDuplicates",
+        "title": "Tab Out: Close Duplicate Tabs"
+      },
+      {
+        "command": "tabOut.closeTab",
+        "title": "Tab Out: Close Tab",
+        "icon": "$(close)"
+      },
+      {
+        "command": "tabOut.focusTab",
+        "title": "Tab Out: Focus Tab"
+      },
+      {
+        "command": "tabOut.saveForLater",
+        "title": "Tab Out: Save Tab for Later",
+        "icon": "$(bookmark)"
+      },
+      {
+        "command": "tabOut.saveGroupForLater",
+        "title": "Tab Out: Save Group for Later"
+      },
+      {
+        "command": "tabOut.restoreSaved",
+        "title": "Tab Out: Open Saved Tab"
+      },
+      {
+        "command": "tabOut.completeSaved",
+        "title": "Tab Out: Mark Saved Tab Done",
+        "icon": "$(check)"
+      },
+      {
+        "command": "tabOut.removeSaved",
+        "title": "Tab Out: Remove Saved Tab",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "tabOut.switchGrouping",
+        "title": "Tab Out: Switch Grouping Strategy"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tabOut.openDashboard",
+        "key": "ctrl+k t",
+        "mac": "cmd+k t"
+      },
+      {
+        "command": "tabOut.saveForLater",
+        "key": "ctrl+k s",
+        "mac": "cmd+k s"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tabOut",
+          "title": "Tab Out",
+          "icon": "$(files)"
+        }
+      ]
+    },
+    "views": {
+      "tabOut": [
+        {
+          "id": "tabOut.openTabs",
+          "name": "Open Tabs"
+        },
+        {
+          "id": "tabOut.savedTabs",
+          "name": "Saved for Later"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "tabOut.openDashboard",
+          "when": "view == tabOut.openTabs",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tabOut.refresh",
+          "when": "view == tabOut.openTabs",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tabOut.switchGrouping",
+          "when": "view == tabOut.openTabs",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tabOut.saveForLater",
+          "when": "view == tabOut.openTabs && viewItem == tabOutTab",
+          "group": "inline@1"
+        },
+        {
+          "command": "tabOut.closeTab",
+          "when": "view == tabOut.openTabs && viewItem == tabOutTab",
+          "group": "inline@2"
+        },
+        {
+          "command": "tabOut.saveGroupForLater",
+          "when": "view == tabOut.openTabs && viewItem == tabOutGroup",
+          "group": "inline@1"
+        },
+        {
+          "command": "tabOut.closeGroup",
+          "when": "view == tabOut.openTabs && viewItem == tabOutGroup",
+          "group": "inline@2"
+        },
+        {
+          "command": "tabOut.completeSaved",
+          "when": "view == tabOut.savedTabs && viewItem == tabOutSaved",
+          "group": "inline@1"
+        },
+        {
+          "command": "tabOut.removeSaved",
+          "when": "view == tabOut.savedTabs && viewItem == tabOutSaved",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Tab Out",
+      "properties": {
+        "tabOut.groupingStrategy": {
+          "type": "string",
+          "enum": [
+            "folder",
+            "fileType",
+            "editorGroup",
+            "recency"
+          ],
+          "default": "folder",
+          "description": "How to group open tabs in the dashboard and tree view."
+        },
+        "tabOut.savedTabsScope": {
+          "type": "string",
+          "enum": [
+            "workspace",
+            "global"
+          ],
+          "default": "workspace",
+          "description": "Where to persist Saved for Later items."
+        },
+        "tabOut.maxTabsPerCard": {
+          "type": "number",
+          "default": 8,
+          "description": "Max tabs shown per group card before collapsing the rest."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
+}

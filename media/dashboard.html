@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}'; img-src {{cspSource}} data:;">
+<link rel="stylesheet" href="{{cssUri}}">
+<title>Tab Out</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="hello">
+      <h1 id="greeting">Hello</h1>
+      <p id="dateDisplay"></p>
+    </div>
+    <div class="stats">
+      <span id="tabCount">0 tabs</span> ·
+      <span id="groupCount">0 groups</span>
+      <select id="strategySelect" title="Grouping strategy">
+        <option value="folder">By Folder</option>
+        <option value="fileType">By File Type</option>
+        <option value="editorGroup">By Editor Group</option>
+        <option value="recency">By Recency</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="columns">
+    <section class="tabs-column" id="tabsColumn"></section>
+    <aside class="saved-column">
+      <h2>Saved for Later</h2>
+      <div id="savedActive" class="saved-list"></div>
+      <div class="archive">
+        <button id="archiveToggle" class="archive-toggle" type="button">
+          <span id="archiveLabel">Archive (0)</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div id="archivePane" class="archive-pane hidden">
+          <input id="archiveSearch" type="text" placeholder="Search archive…">
+          <div id="savedArchived" class="saved-list"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span id="footerCount">0 open tabs</span>
+    <span class="spacer"></span>
+    <button id="refreshBtn" type="button">Refresh</button>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script nonce="{{nonce}}" src="{{jsUri}}"></script>
+</body>
+</html>
